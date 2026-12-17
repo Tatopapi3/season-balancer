@@ -116,7 +116,7 @@ On Dec 16 the forecast for Thursday, Dec 17 was sunny, 43°F and 0% chance of ra
 ## Open questions
 
 - Do we adopt this shift-board plan, or keep the donor-side plan from v0.2 (barcode recall check and needs list)?
-- Is Season Balancer the final name? The repo and team chat are still called Rain Check.
+- Is Season Balancer the final name? The team chat is still called Rain Check.
 - Which language do we use in the demo? Hour Children doesn't say which languages it needs.
 - Who demos, and who talks?
 - Do all four of us have the Google Drive and Gmail connectors working in Claude?
