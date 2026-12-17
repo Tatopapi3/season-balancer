@@ -34,15 +34,30 @@
     <ellipse cx="260" cy="300" rx="200" ry="14" fill="#14110f" opacity=".08"/>
     <path d="M232 296 L260 190 L288 296 Z" fill="url(#post)" filter="url(#soft)"/>
     <g id="plank-group" style="transform-origin:260px 188px; transition: transform 1.1s cubic-bezier(.3,1.5,.5,1)">
+      <g class="rock">
       <rect x="40" y="172" width="440" height="30" rx="15" fill="url(#plank)" filter="url(#soft)"/>
       <g id="left-pile"></g>
       <g id="right-pile"></g>
       <text x="90" y="230" class="sea-label" id="left-label">December</text>
       <text x="360" y="230" class="sea-label" id="right-label">Jan–Mar</text>
+      </g>
     </g>
     <circle cx="260" cy="188" r="12" fill="#E5F25C" stroke="#1a1a1a" stroke-width="3"/>
   </svg>
-  <svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 C240 10 420 20 640 80 S1100 150 1440 50 V160 H0Z" fill="#CFE8D3"/><path d="M0 130 C300 60 520 110 760 120 S1200 90 1440 110 V160 H0Z" fill="#B5DCBE"/></svg>
+  <svg class="hills" viewBox="0 0 1440 280" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="leaf" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#B9E6BF"/><stop offset=".6" stop-color="#7CC48E"/><stop offset="1" stop-color="#58A872"/></radialGradient>
+      <radialGradient id="leaf2" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#A8DDB0"/><stop offset=".6" stop-color="#6DB983"/><stop offset="1" stop-color="#4C9A68"/></radialGradient>
+      <g id="tree-round"><rect x="-6" y="-38" width="12" height="38" rx="6" fill="#D2A276"/><circle cx="0" cy="-66" r="32" fill="url(#leaf)"/><ellipse cx="-11" cy="-79" rx="10" ry="6" fill="#fff" opacity=".35"/></g>
+      <g id="tree-pine"><rect x="-5" y="-26" width="10" height="26" rx="5" fill="#D2A276"/><ellipse cx="0" cy="-42" rx="28" ry="19" fill="url(#leaf2)"/><ellipse cx="0" cy="-66" rx="21" ry="17" fill="url(#leaf2)"/><ellipse cx="0" cy="-88" rx="14" ry="15" fill="url(#leaf2)"/><ellipse cx="-6" cy="-95" rx="5" ry="3.5" fill="#fff" opacity=".35"/></g>
+    </defs>
+    <path d="M0 150 C200 90 380 100 600 140 S1000 190 1250 120 S1400 100 1440 110 V280 H0Z" fill="#D8EEDC"/>
+    <g transform="translate(300 122) scale(0.45)" opacity="0.9"><use href="#tree-round"/></g><g transform="translate(360 126) scale(0.4)" opacity="0.9"><use href="#tree-pine"/></g><g transform="translate(960 172) scale(0.4)" opacity="0.9"><use href="#tree-round"/></g><g transform="translate(1010 176) scale(0.38)" opacity="0.9"><use href="#tree-pine"/></g>
+    <path d="M0 190 C260 120 480 150 720 175 S1180 200 1440 150 V280 H0Z" fill="#BBE0C4"/>
+    <g transform="translate(90 176) scale(0.8)" opacity="1"><use href="#tree-round"/></g><g transform="translate(170 168) scale(0.7)" opacity="1"><use href="#tree-pine"/></g><g transform="translate(560 170) scale(0.55)" opacity="1"><use href="#tree-round"/></g><g transform="translate(620 174) scale(0.5)" opacity="1"><use href="#tree-pine"/></g><g transform="translate(1180 194) scale(0.7)" opacity="1"><use href="#tree-round"/></g><g transform="translate(1240 190) scale(0.9)" opacity="1"><use href="#tree-pine"/></g><g transform="translate(1335 172) scale(0.85)" opacity="1"><use href="#tree-round"/></g><g transform="translate(1395 170) scale(0.6)" opacity="1"><use href="#tree-pine"/></g>
+    <path d="M0 225 C300 190 560 215 820 220 S1240 205 1440 190 V280 H0Z" fill="#9ED3AB"/>
+    <g transform="translate(45 236) scale(1.25)" opacity="1"><use href="#tree-round"/></g><g transform="translate(140 232) scale(1.05)" opacity="1"><use href="#tree-pine"/></g><g transform="translate(340 214) scale(0.8)" opacity="1"><use href="#tree-pine"/></g><g transform="translate(410 216) scale(0.6)" opacity="1"><use href="#tree-round"/></g><g transform="translate(1400 208) scale(1.25)" opacity="1"><use href="#tree-round"/></g><g transform="translate(1310 214) scale(1.1)" opacity="1"><use href="#tree-pine"/></g><g transform="translate(1050 214) scale(0.7)" opacity="1"><use href="#tree-round"/></g>
+  </svg>
 </header>
 
 <main>

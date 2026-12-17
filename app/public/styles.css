@@ -12,14 +12,14 @@ a{color:inherit}
 .pill:hover{transform:translateY(-2px)}.pill:disabled{opacity:.4;cursor:not-allowed;transform:none}
 .pill.dark{background:var(--ink);color:#fff}.pill.lime{background:var(--lime);color:var(--ink)}.pill.ghost{background:#fff;border:2px solid var(--ink)}.pill.sm{padding:7px 14px;font-size:13px}
 .badge{background:var(--lime);color:var(--ink);border-radius:999px;padding:0 8px;font-size:12px}
-.hero{position:relative;min-height:700px;padding:130px 7vw 170px;background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 55%,var(--lav) 100%);color:var(--ink);display:grid;grid-template-columns:1.1fr .9fr;align-items:center;overflow:hidden}
+.hero{position:relative;min-height:700px;padding:130px 7vw 210px;background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 55%,var(--lav) 100%);color:var(--ink);display:grid;grid-template-columns:1.1fr .9fr;align-items:center;overflow:hidden}
 .hero h1{font-size:clamp(40px,6vw,84px);font-weight:800;margin-bottom:20px}
 .eyebrow{font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:13px;color:#C25B45;margin:0 0 14px}
 .lead{font-size:19px;max-width:560px;margin:0 0 28px;color:var(--muted)}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .seesaw{width:100%;max-width:520px;justify-self:center;position:relative;z-index:2;margin-bottom:20px}
 .sea-label{font:700 15px Inter,sans-serif;fill:#14171a}
-.hills{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:150px;z-index:1}
+.hills{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:250px;z-index:1}
 main{max-width:1160px;margin:0 auto;padding:0 20px 40px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:-30px;position:relative;z-index:3}
 .stat{background:#fff;border-radius:28px;padding:22px 24px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
@@ -75,3 +75,7 @@ footer .link{background:none;border:0;color:#C25B45;font:inherit;text-decoration
 .toast.show{transform:translate(-50%,0)}
 .note{background:#FFF7D6;border-radius:18px;padding:10px 14px;font-size:14px;margin:10px 0}
 @media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:120px}.two{grid-template-columns:1fr}.links{display:none}.row{grid-template-columns:1fr 1fr}.bar-row{grid-template-columns:80px 1fr}.bar-row .meta{grid-column:1/-1}.wrow{grid-template-columns:1fr 1fr}}
+
+.rock{transform-origin:260px 188px;animation:rock 4.5s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.rock{animation:none}}
