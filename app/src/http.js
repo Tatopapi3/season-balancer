@@ -9,6 +9,7 @@ const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascrip
 
 const routes = {
   "GET /api/board": (q) => S.getBoard({ simulate: q.get("simulate") === "1" }),
+  "POST /api/board": (_q, b) => S.getBoard({ simulate: !!b.simulate }),
   "GET /api/volunteers": () => S.listVolunteers(),
   "GET /api/public": () => S.publicData(),
   "POST /api/offers": (_q, b) => S.offerWinter(b),
@@ -40,7 +41,16 @@ export default async function handler(req, res) {
   const route = routes[`${req.method} ${url.pathname}`];
   if (route) {
     try {
-      const out = await route(url.searchParams, req.method === "POST" ? await body(req) : {});
+      const b = req.method === "POST" ? await body(req) : {};
+      let out;
+      if (process.env.VERCEL && req.method === "POST") {
+        const store = { state: b.state || null };
+        out = await S.requestState.run(store, async () => ({ ...(await route(url.searchParams, b)), _state: S.loadState() }));
+      } else if (process.env.VERCEL) {
+        out = await S.requestState.run({ state: null }, () => route(url.searchParams, b));
+      } else {
+        out = await route(url.searchParams, b);
+      }
       res.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify(out));
     } catch (e) {
       res.writeHead(400, { "content-type": "application/json" }).end(JSON.stringify({ error: String(e.message || e) }));

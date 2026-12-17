@@ -105,3 +105,19 @@ html,body{overflow-x:hidden}
   .drawer{width:100%}
 }
 @media(max-height:700px) and (min-width:861px){.hero{padding-bottom:250px}}
+
+/* Hour Children palette touches: their green and mustard band */
+:root{--hc-green:#7FB23A;--hc-mustard:#F4C25D}
+.eyebrow{color:#4F8A2B}
+.dot{border-color:var(--hc-green);background:var(--lime)}
+footer{background:linear-gradient(180deg,#FBE3A6,#F9D98A)}
+footer .link{color:#7a4a05}
+.stat:nth-child(2){background:#FDEBC0}
+
+.facts{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:16px}
+.facts li{display:flex;gap:16px;align-items:center}
+.fact-n{flex:0 0 78px;height:56px;border-radius:18px;background:var(--lime);display:grid;place-items:center;font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;font-size:24px}
+.facts li:nth-child(2) .fact-n{background:#FDEBC0}.facts li:nth-child(3) .fact-n{background:var(--lav)}.facts li:nth-child(4) .fact-n{background:var(--sky2)}
+.pantry-art{background:linear-gradient(180deg,#FFF1D6,#FBE8E3 60%,#E4F3EA);display:grid;place-items:center}
+.pantry-art svg{width:100%;max-width:460px}
+@media(max-width:860px){.links a[href="#pantry"]{display:none}}

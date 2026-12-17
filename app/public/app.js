@@ -5,12 +5,25 @@ const MONTH = { "2026-12": "December", "2027-01": "January", "2027-02": "Februar
 const dateLabel = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
 let board = null, volunteers = [], filter = "all", open = null, newest = new Set();
 
+// Demo state lives in this browser (localStorage) and travels with each request, so every visitor
+// has their own copy and the server can run anywhere without shared memory.
+const STATE_KEY = "sb-state-v1";
+let st = null;
+try { st = JSON.parse(localStorage.getItem(STATE_KEY) || "null"); } catch { st = null; }
 async function api(path, body) {
-  const res = await fetch("/api/" + path, body === undefined ? {} : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  if (path.startsWith("board")) path = "board"; // POST, so it can carry the state
+  const post = body !== undefined || path === "board";
+  const res = await fetch("/api/" + path, post ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...(body || {}), state: st }) } : {});
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || "Something went wrong");
+  if (data && data._state) {
+    st = data._state;
+    try { localStorage.setItem(STATE_KEY, JSON.stringify(st)); } catch { /* storage full or blocked: keep in memory */ }
+    delete data._state;
+  }
   return data;
 }
+const waitingPeople = () => new Set(board.waitlist.map((w) => w.volunteerId)).size;
 function toast(t) {
   const el = $("#toast");
   el.textContent = t;
@@ -21,7 +34,7 @@ function toast(t) {
 const guard = (fn) => async (...a) => { try { await fn(...a); } catch (e) { toast(e.message); } };
 
 async function refresh() {
-  board = await api("board?simulate=" + ($("#simulate").checked ? 1 : 0));
+  board = await api("board", { simulate: $("#simulate").checked });
   renderAll();
 }
 function renderAll() { renderSeesaw(); renderStats(); renderSeason(); renderTabs(); renderBoard(); renderWaitlist(); renderWeather(); renderDrafts(); }
@@ -45,7 +58,7 @@ function renderStats() {
   const gap = winter.reduce((a, m) => a + m.gap, 0);
   const langGaps = board.shifts.filter((s) => s.flags.some((f) => f.kind === "language")).length;
   $("#stats").innerHTML = `
-    <div class="stat lime"><b>${board.waitlist.length}</b><span>December volunteers on a waiting list</span></div>
+    <div class="stat lime"><b>${waitingPeople()}</b><span>December volunteers on a waiting list</span></div>
     <div class="stat"><b>${gap}</b><span>open winter spots, January to March</span></div>
     <div class="stat"><b>${langGaps}</b><span>shifts with no speaker of a needed language</span></div>
     <div class="stat"><b>${board.messages.filter((m) => m.status === "needs approval").length}</b><span>drafts waiting for staff approval</span></div>`;
@@ -56,7 +69,7 @@ function renderSeason() {
     const pct = Math.round(m.ratio * 100);
     const cls = pct >= 85 ? "" : pct >= 55 ? "low" : "vlow";
     return `<div class="bar-row"><b>${MONTH[m.month]}</b><div class="bar"><i class="${cls}" style="width:${Math.min(100, pct)}%"></i></div>
-      <span class="meta">${m.filled} of ${m.needed} spots${m.waiting ? ` · <b>${m.waiting} waiting</b>` : m.gap ? ` · ${m.gap} open` : ""}</span></div>`;
+      <span class="meta">${m.filled} of ${m.needed} spots${m.waiting ? ` · <b>${m.month === "2026-12" ? waitingPeople() : m.waiting} people waiting</b>` : m.gap ? ` · ${m.gap} open` : ""}</span></div>`;
   }).join("");
 }
 
@@ -90,9 +103,15 @@ function renderBoard() {
 
 // ---------- waitlist -> winter offers ----------
 function renderWaitlist() {
-  $("#waitlist-card").innerHTML = board.waitlist.length ? board.waitlist.slice(0, 12).map((w) => `
-    <div class="wl"><div><b>${esc(w.name)}</b><br><span class="muted small">Wanted ${esc(w.dayLabel)} ${dateLabel(w.date)} · ${esc(w.languages.join(", "))}</span></div>
-    <button class="pill sm dark" data-offer="${w.volunteerId}|${w.shiftId}">Offer winter shifts</button></div>`).join("")
+  const groups = new Map();
+  board.waitlist.forEach((w) => {
+    const g = groups.get(w.volunteerId) || { ...w, wanted: [] };
+    g.wanted.push(w);
+    groups.set(w.volunteerId, g);
+  });
+  $("#waitlist-card").innerHTML = groups.size ? [...groups.values()].slice(0, 12).map((g) => `
+    <div class="wl"><div><b>${esc(g.name)}</b><br><span class="muted small">Wanted ${g.wanted.slice(0, 3).map((w) => dateLabel(w.date)).join(", ")}${g.wanted.length > 3 ? ` +${g.wanted.length - 3} more` : ""} · ${esc(g.languages.join(", "))}</span></div>
+    <button class="pill sm dark" data-offer="${g.volunteerId}|${g.wanted[0].shiftId}">Offer winter shifts</button></div>`).join("")
     : `<p class="muted">Nobody is waiting. Reset the demo to start again.</p>`;
   document.querySelectorAll("[data-offer]").forEach((b) => (b.onclick = guard(async () => {
     const [volunteerId, shiftId] = b.dataset.offer.split("|");
@@ -214,6 +233,6 @@ $("#tool-list").innerHTML = TOOLS.map(([n, d]) => `<li><code>${n}</code> ${d}</l
 $("#open-drafts").onclick = () => $("#drawer").classList.add("open");
 $("#close-drafts").onclick = () => $("#drawer").classList.remove("open");
 $("#simulate").onchange = guard(refresh);
-$("#reset").onclick = guard(async () => { await api("reset", {}); newest.clear(); $("#offer-card").innerHTML = '<p class="muted">Pick “Offer winter shifts” on a volunteer to see their best three matches.</p>'; $("#rc-result").innerHTML = '<p class="muted">The reading shows here. Nothing changes until staff confirm.</p>'; await refresh(); toast("Demo data reset."); });
+$("#reset").onclick = guard(async () => { st = null; await api("reset", {}); newest.clear(); $("#offer-card").innerHTML = '<p class="muted">Pick “Offer winter shifts” on a volunteer to see their best three matches.</p>'; $("#rc-result").innerHTML = '<p class="muted">The reading shows here. Nothing changes until staff confirm.</p>'; await refresh(); toast("Demo data reset."); });
 
 guard(async () => { await refresh(); await initRainCheck(); await renderData(); })();
