@@ -14,7 +14,7 @@ async function ask(system, user) {
         signal: AbortSignal.timeout(15000),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const text = (await res.json()).content?.[0]?.text || "";
+      const text = ((await res.json()).content || []).filter((b) => b.type === "text").map((b) => b.text).join("");
       return JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
     } catch {
       /* retry once, then fall back */
