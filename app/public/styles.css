@@ -79,3 +79,29 @@ footer .link{background:none;border:0;color:#C25B45;font:inherit;text-decoration
 .rock{transform-origin:260px 188px;animation:rock 4.5s ease-in-out infinite}
 @keyframes rock{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 @media (prefers-reduced-motion:reduce){.rock{animation:none}}
+
+/* layout safety: text and buttons always above the hills; no sideways overflow */
+html,body{overflow-x:hidden}
+.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.hero-copy{position:relative;z-index:3;min-width:0}
+.hero h1{overflow-wrap:break-word}
+.cta{position:relative;z-index:3}
+.seesaw{min-width:0}
+@media(max-width:860px){
+  .hero{grid-template-columns:minmax(0,1fr);padding:110px 22px 220px;gap:10px;min-height:0}
+  .hero h1{font-size:clamp(34px,10vw,52px)}
+  .lead{font-size:17px}
+  .seesaw{max-width:380px;margin:0 auto}
+  .hills{height:200px}
+  .nav{gap:12px;padding-left:14px}
+  main{padding:0 14px 40px}
+  .bar-row{grid-template-columns:78px minmax(0,1fr)}
+  .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .row .chips,.row>div:last-child{grid-column:1/-1}
+  .wrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .wrow>span:nth-child(3){grid-column:1/-1}
+  .offer,.wl{flex-wrap:wrap}
+  .card{padding:20px}
+  .drawer{width:100%}
+}
+@media(max-height:700px) and (min-width:861px){.hero{padding-bottom:250px}}
