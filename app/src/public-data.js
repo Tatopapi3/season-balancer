@@ -6,7 +6,7 @@ import { PANTRY } from "./data.js";
 import { weatherRisk } from "./engine.js";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const CACHE = path.join(ROOT, "data", "cache");
+const CACHE = process.env.VERCEL ? "/tmp/season-balancer-cache" : path.join(ROOT, "data", "cache");
 const HEADERS = { "User-Agent": "season-balancer-hackathon-demo", Accept: "application/json" };
 
 async function json(url, headers = HEADERS) {

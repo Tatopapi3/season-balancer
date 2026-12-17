@@ -7,7 +7,7 @@ import * as E from "./engine.js";
 import * as P from "./public-data.js";
 import { draft, parseReply, llmMode } from "./drafts.js";
 
-const FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data", "state.json");
+const FILE = process.env.VERCEL ? "/tmp/season-balancer-state.json" : path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data", "state.json");
 
 export function loadState() {
   try {
