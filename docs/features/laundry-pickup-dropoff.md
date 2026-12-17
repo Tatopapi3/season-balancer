@@ -1,15 +1,14 @@
 # Feature: Volunteer Laundry Pickup & Drop-off
 
 Status: Draft v0.1 for team review. Date: 2026-12-16. Team: Team Rain Check.
-Source: copied from the team's PRD draft, `PRD-volunteer-laundry-pickup.md` (Hour Children, Long Island City). Change this file in a pull request, or tell the team what to change.
+Source: the team's laundry PRD draft for Hour Children, Long Island City. Change this file in a pull request, or tell the team what to change.
 
 Written for: Team Rain Check members reviewing scope before any build.
 
 > **Assumptions to validate first.** Hour Children has not told us that laundry is a pain point. This feature is built on the public facts we found (supportive housing for formerly incarcerated mothers and their children, volunteer-run programs, staff-led coordination). Every item marked *[Validate]* needs a conversation with Hour Children staff before we build.
 
-> **Fit with Rain Check (read before building).** This feature conflicts with two rules in [PRD.md](../PRD.md) and is not part of the food pantry scope:
-> - PRD Non-goals: "Storing any information about the people the pantry serves." This feature stores a family record (alias or ID, handoff point, pickup window, notes), so the rule has to change or the feature has to drop it.
-> - PRD Safety rules: "Store nothing about the people the pantry serves." Same conflict.
+> **Fit with Rain Check (read before building).** This feature conflicts with a rule in [PRD.md](../PRD.md) and is not part of the food pantry scope:
+> - PRD Non-goals and Safety rules say to store nothing about the people the pantry serves. This feature stores a family record (alias or ID, handoff point, pickup window, notes), so the rule has to change or the feature has to drop it.
 > - Laundry is not a food pantry service. It would be a separate program at Hour Children, so it needs its own scope decision and its own partner sign-off.
 >
 > Resolve these with the team (and Juan, who owns PRD.md) before any build.
@@ -91,7 +90,7 @@ Mothers in Hour Children's housing and programs often manage childcare, work or 
 ### P2 (later)
 
 - Group nearby pickups into one volunteer trip.
-- Weather-aware notes (ties to Weather Watch): rain bags, delays, indoor handoff.
+- Weather-aware notes from a weather forecast feed: rain bags, delays, indoor handoff.
 - Partner laundromat integration.
 
 ## 9. Privacy, safety, and dignity (non-negotiable)
@@ -110,7 +109,7 @@ This population has strong reasons to value privacy and control. These are desig
 ## 10. Technical approach (fits our stack)
 
 - **Google Sheets** as the shift board: `Families` (staff-only), `Volunteers`, `Runs`, `Events/Audit`.
-- **Assignment engine:** same as Season Balancer and Rain Check; scores volunteers by availability, language, area, and history.
+- **Assignment engine:** the same shift-matching approach as Rain Check; scores volunteers by availability, language, area, and history.
 - **Claude:** drafts multilingual messages, interprets replies (cancellations, reschedules), and summarizes issues for staff.
 - **Gmail drafts:** every outbound message is created as a draft for staff review.
 - **Access control:** separate sheets or protected ranges so volunteers never receive the family list. A volunteer-facing view (simple form or page) shows only their run.
