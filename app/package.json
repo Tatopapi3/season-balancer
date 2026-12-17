@@ -1,0 +1,17 @@
+{
+  "name": "season-balancer",
+  "version": "0.1.0",
+  "description": "Season Balancer: a volunteer desk for a food pantry",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "mcp": "node mcp/server.js",
+    "test": "node test.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "private": true
+}

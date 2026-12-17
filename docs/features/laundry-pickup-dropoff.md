@@ -8,7 +8,7 @@ Written for: Team Rain Check members reviewing scope before any build.
 > **Assumptions to validate first.** Hour Children has not told us that laundry is a pain point. This feature is built on the public facts we found (supportive housing for formerly incarcerated mothers and their children, volunteer-run programs, staff-led coordination). Every item marked *[Validate]* needs a conversation with Hour Children staff before we build.
 
 > **Fit with Rain Check (read before building).** This feature conflicts with a rule in [PRD.md](../PRD.md) and is not part of the food pantry scope:
-> - PRD Non-goals and Safety rules say to store nothing about the people the pantry serves. This feature stores a family record (alias or ID, handoff point, pickup window, notes), so the rule has to change or the feature has to drop it.
+> - The PRD says "No data about the people the pantry serves" and lists this idea as parked for that reason. This feature stores a family record (alias or ID, handoff point, pickup window, notes), so the rule has to change or the feature has to drop it.
 > - Laundry is not a food pantry service. It would be a separate program at Hour Children, so it needs its own scope decision and its own partner sign-off.
 >
 > Resolve these with the team (and Juan, who owns PRD.md) before any build.
