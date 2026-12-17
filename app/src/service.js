@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { AsyncLocalStorage } from "node:async_hooks";
 import { PANTRY, VOLUNTEERS, DEMO_TODAY } from "./data.js";
 import * as E from "./engine.js";
 import * as P from "./public-data.js";
@@ -9,7 +10,13 @@ import { draft, parseReply, llmMode } from "./drafts.js";
 
 const FILE = process.env.VERCEL ? "/tmp/season-balancer-state.json" : path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data", "state.json");
 
+// On Vercel the server keeps no state between requests: the browser sends its own copy of the demo
+// state with each call and gets the updated copy back. Locally (and for the MCP server) state lives in a file.
+export const requestState = new AsyncLocalStorage();
+
 export function loadState() {
+  const ctx = requestState.getStore();
+  if (ctx) return (ctx.state ||= E.seedState());
   try {
     return JSON.parse(fs.readFileSync(FILE, "utf8"));
   } catch {
@@ -17,6 +24,11 @@ export function loadState() {
   }
 }
 export function saveState(s) {
+  const ctx = requestState.getStore();
+  if (ctx) {
+    ctx.state = s;
+    return;
+  }
   fs.mkdirSync(path.dirname(FILE), { recursive: true });
   fs.writeFileSync(FILE, JSON.stringify(s));
 }
@@ -33,7 +45,9 @@ const safe = async (p) => {
     return null;
   }
 };
-export const holidayMap = async () => (await safe(P.getHolidays()))?.byDate || {};
+// Public holidays plus two eves that fall on distribution days; staff should confirm the pantry is open.
+const EXTRA_DAYS = { "2026-12-24": "Christmas Eve", "2026-12-31": "New Year's Eve" };
+export const holidayMap = async () => ({ ...EXTRA_DAYS, ...((await safe(P.getHolidays()))?.byDate || {}) });
 const upcoming = (s) => s.date >= "2026-12-17";
 const otherLanguage = (v) => v.languages.find((l) => l !== "English") || null;
 const person = (v) => ({ id: v.id, name: v.name, email: v.email, languages: v.languages });

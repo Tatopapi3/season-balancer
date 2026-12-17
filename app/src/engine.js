@@ -170,7 +170,8 @@ export function rankCandidates(state, shiftId, { languages = [], exclude = [], l
   return VOLUNTEERS.filter((v) => v.days.includes(shift.day) && !exclude.includes(v.id) && !isAssigned(state, v.id, shiftId) && weekLoad(state, v.id, shift.date) < WEEKLY_CAP)
     .map((v) => {
       const speaks = languages.filter((l) => v.languages.includes(l));
-      return { volunteer: v, speaks, score: speaks.length * 100 - v.past, why: [speaks.length ? `speaks ${speaks.join(", ")}` : "available", `${v.past} past shifts`] };
+      const waiting = state.assignments.some((a) => a.volunteerId === v.id && a.shiftId === shiftId && a.status === "waitlisted");
+      return { volunteer: v, speaks, waiting, score: (waiting ? 1000 : 0) + speaks.length * 100 - v.past, why: [...(waiting ? ["on the waitlist for this shift"] : []), speaks.length ? `speaks ${speaks.join(", ")}` : "available", `${v.past} past shifts`] };
     })
     .filter((c) => !languages.length || c.speaks.length)
     .sort((a, b) => b.score - a.score || a.volunteer.id.localeCompare(b.volunteer.id))

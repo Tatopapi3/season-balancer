@@ -11,7 +11,7 @@ Everything on screen is sample data. Volunteers are made up. The app drafts mess
 - [ ] Say it plainly if asked: concept demo, no partnership confirmed with Hour Children, no real volunteer or client data.
 
 ## How to use the app (the 60-second version)
-1. **Top of the page:** the seesaw and four numbers. December is full (70 of 70) with 21 people waiting. January is 40% staffed.
+1. **Top of the page:** the seesaw and four numbers. December is full (70 of 70) with 11 volunteers waiting. January is 40% staffed.
 2. **December overflow:** pick a waiting volunteer, press **Offer winter shifts**. You get their three best January to March shifts and a drafted message (drawer on the right).
 3. **Pledge** records their yes. The seesaw and the month bars move.
 4. **Shift board:** tabs filter Short, Full, Language gaps, Weather, Holidays. **Ask speakers** drafts a request for a missing Spanish or Bengali speaker. **Who** shows who is on the shift.
@@ -25,11 +25,11 @@ Everything on screen is sample data. Volunteers are made up. The app drafts mess
 **Chris: the problem (30 sec)**
 Screen: top of the page.
 "Hour Children's food pantry in Long Island City serves hundreds of neighbors a week from a parking lot on 11th Street. Every December the volunteers pile in. Then January hits and shifts go empty. Meanwhile the pantry needs Spanish and Bengali speakers on the line, and people cancel in whatever language they speak. Staff juggle all of that by hand. This is Season Balancer."
-Point at the seesaw: "December: full, 21 people turned away. January: 40%."
+Point at the seesaw: "December: full, 11 volunteers waiting. January: 40%."
 
 **Christina: moving the overflow (45 sec)**
 Screen: December overflow, then the season bars.
-"These 21 people wanted to help and had nowhere to go. Watch." Press **Offer winter shifts** on Priya Nair. "The app picks her three most understaffed January to March shifts that fit her. Code decides who gets asked. A message is drafted and waits for staff."
+"These 11 people wanted to help and had nowhere to go. Watch." Press **Offer winter shifts** on Priya Nair. "The app picks her three most understaffed January to March shifts that fit her. Code decides who gets asked. A message is drafted and waits for staff."
 Press **Pledge** on the first one. "She says yes and the seesaw moves toward balance. January just got a volunteer."
 Open the drawer: "Staff read it, press Approve, and only then can it go out." (Press **Approve**. Do not send.)
 

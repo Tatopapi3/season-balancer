@@ -42,8 +42,12 @@ export async function draft(type, ctx) {
   const t = T[type](ctx);
   const base = { type, subject: t.subject, body_en: t.en, body_translated: ctx.language === "Spanish" ? t.es : null, language: ctx.language || null, source: "template" };
   const ai = await draftWithClaude(type, ctx, base);
-  return ai || base;
+  return tidy(ai || base);
 }
+
+// "2:00–4:00 p.m." followed by a sentence period would print "p.m..".
+const fix = (s) => (typeof s === "string" ? s.replace(/([ap]\.m\.)\.(?!\.)/g, "$1") : s);
+const tidy = (m) => ({ ...m, subject: fix(m.subject), body_en: fix(m.body_en), body_translated: fix(m.body_translated) });
 
 export async function parseReply(text, shifts, fallback) {
   return (await parseWithClaude(text, shifts)) || { ...fallback, source: "template" };
