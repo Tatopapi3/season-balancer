@@ -5,6 +5,7 @@ Not written yet. Each of us is writing a draft in [prds/](prds/). After we compa
 Drafts so far:
 
 - [Juan](prds/juan.md): Season Balancer, built on Chris's shift-board design.
+- [Chris](prds/chris.md): Season Balancer, a one-screen volunteer desk. Saved as posted in Slack.
 
 Shared research:
 
