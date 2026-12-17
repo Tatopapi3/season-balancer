@@ -16,4 +16,3 @@ Source: Chris Wozniak's post in the team chat, December 16, 2026 (7:48 PM). Save
 ## Notes added after review (Dec 16)
 
 - The weather API (api.weather.gov) worked with no key. It sent a forecast updated the same day, but only covers about the next 7 days, so Weather Watch can't preview a distribution weeks away.
-- Chris's idea 3 is called "Rain Check," which is also the project's name. See the PRD's open questions.

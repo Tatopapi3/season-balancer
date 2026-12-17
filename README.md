@@ -1,12 +1,12 @@
-# Rain Check
+# Season Balancer
 
-Help for the pantry, when the pantry needs it.
+One screen that spreads holiday volunteers into the lean months, fills language gaps and backfills cancellations, with Claude drafting every message and staff approving each one.
 
-Rain Check helps small food pantries turn December's rush of donors and volunteers into help that shows up in January. It uses the pantry's shift calendar, FDA recall data and Gmail, and a person approves every message.
+Hackathon project, December 16, 2026. This repo is private. Season Balancer is the working name. The repo and team chat are still called Rain Check.
 
-Hackathon project, December 16, 2026. This repo is private.
-
-- Plan and requirements: [docs/PRD.md](docs/PRD.md)
-- Click-through mockup with made-up data (reference only): [docs/mockup.html](docs/mockup.html)
+- Combined plan (to be written): [docs/PRD.md](docs/PRD.md)
+- Each person's draft PRD: [docs/prds/](docs/prds/)
+- Research on our example nonprofit, Hour Children: [docs/research/](docs/research/)
+- Older click-through mockup of the donor-side idea, made-up data, reference only: [docs/mockup.html](docs/mockup.html)
 
 Never commit API keys, tokens or OAuth files.
