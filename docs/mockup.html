@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rain Check mockup</title>
+<meta name="claude:search" content="A click-through mockup of Rain Check, a food pantry tool, using made-up data. A person steps through a shortage update, a donor question, a recall check, a thank-you draft, a volunteer rain check for a short January week and a family question, while a shelf list and shift calendar update.">
+<style>
+  :root{--bg:#faf7f0;--card:#fff;--ink:#22261f;--muted:#636b5d;--line:#e4dfd1;--accent:#2f6b3c;--accent-ink:#fff;--warn:#8a4b00;--warnbg:#fdeed3;--soft:#eef4ea}
+  @media (prefers-color-scheme:dark){:root{--bg:#161914;--card:#1f231d;--ink:#ecefe6;--muted:#a5ad9d;--line:#343a30;--accent:#8fcf98;--accent-ink:#10200f;--warn:#ffd08a;--warnbg:#3d2e13;--soft:#263023}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif;padding:20px}
+  main{max-width:920px;margin:0 auto}
+  .banner{background:var(--warnbg);color:var(--warn);padding:10px 14px;border-radius:8px;font-weight:600}
+  h1{font-size:1.5rem;margin:16px 0 4px}
+  h2{font-size:1.15rem;margin:0 0 12px}
+  .steps{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;padding:0;list-style:none}
+  .steps li{font-size:.85rem;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+  .steps li.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+  .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+  @media (max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .bubble{background:var(--soft);border-radius:10px;padding:10px 12px;margin:0 0 10px}
+  .who{display:block;font-size:.8rem;color:var(--muted);font-weight:600}
+  .flag{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 12px;margin:0 0 10px}
+  button{font:inherit;font-weight:600;padding:10px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+  button.ghost{background:transparent;color:var(--accent)}
+  button:disabled{opacity:.4;cursor:default}
+  .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  table{width:100%;border-collapse:collapse;font-size:.95rem}
+  th,td{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}
+  th{font-size:.78rem;color:var(--muted)}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  tr.changed td{background:var(--soft);font-weight:600}
+  .tag{margin:0 0 4px;color:var(--muted)}
+  table.shifts{margin-top:10px;font-size:.88rem}
+  .event{background:var(--soft);border-radius:10px;padding:10px 12px;margin-top:12px}
+  .bars{font-family:ui-monospace,Menlo,monospace;letter-spacing:2px;font-size:1.4rem}
+</style>
+</head>
+<body>
+<main>
+  <div class="banner">Mockup with made-up data. No AI, camera, recall lookup, calendar or email is connected.</div>
+  <h1>Rain Check</h1>
+  <p class="tag">Help for the pantry, when the pantry needs it.</p>
+  <ol class="steps" id="steps"></ol>
+  <div class="grid">
+    <section class="card" id="screen" aria-live="polite"></section>
+    <section class="card">
+      <h2>Shared pantry list</h2>
+      <table>
+        <thead><tr><th>Item</th><th class="n">On shelf</th><th class="n">Still needed</th></tr></thead>
+        <tbody id="list"></tbody>
+      </table>
+    </section>
+  </div>
+  <div class="row">
+    <button class="ghost" id="back">Back</button>
+    <button id="next">Next step</button>
+    <button class="ghost" id="reset">Start over</button>
+  </div>
+</main>
+<script>
+const names = ["Shortage","Donor asks","Scan","Accept","Thank-you","Rain Check","Family asks"];
+let step = 0, sent = false, held = false;
+const shifts = [["Sat Dec 19",14,8],["Sat Dec 26",12,8],["Sat Jan 2",7,8],["Sat Jan 9",5,8],["Sat Jan 16",4,8],["Sat Jan 23",2,8],["Sat Jan 30",3,8]];
+const bubble = (who, text) => `<div class="bubble"><span class="who">${who}</span>${text}</div>`;
+
+function items(){
+  const updated = step > 0, accepted = step > 3;
+  return [
+    {name:"Peanut butter", shelf: accepted?1:0, need: updated?(accepted?11:12):4, changed: step===1||step===4},
+    {name:"Baby formula", shelf:0, need: updated?8:3, changed: step===1},
+    {name:"Canned corn", shelf:64, need: updated?0:10, changed: step===1},
+    {name:"Rice (2 lb bag)", shelf:9, need:6}
+  ];
+}
+
+const screens = [
+  () => `<h2>1. A volunteer says what's short</h2>`
+      + bubble("Volunteer types", "“We're out of baby formula and peanut butter. No more canned corn.”")
+      + `<p>Press <b>Next step</b> to see the list update.</p>`,
+  () => `<h2>2. A donor asks what to bring</h2>`
+      + bubble("Donor", "“I can drop something off tonight. What do you need?”")
+      + bubble("Assistant (scripted)", "“Peanut butter (12 jars) and baby formula (8 cans) are most needed. We have plenty of canned corn, so please skip it.”"),
+  () => `<h2>3. The donor shows a barcode</h2>`
+      + `<div class="bars" aria-hidden="true">▌▍▌▌▍▍▌▍▌▌▍</div>`
+      + bubble("Product found (made up)", "Sunny Acre creamy peanut butter, 16 oz")
+      + `<div class="flag"><b>Check the label.</b> A sample recall lists Sunny Acre peanut butter, 16 oz, lot <b>A114</b>. Compare the lot code on this jar.</div>`,
+  () => `<h2>4. The volunteer decides</h2>`
+      + bubble("Volunteer reads the jar", "Lot code <b>B207</b>. It does not match the sample recall's lot A114.")
+      + `<p>Press <b>Next step</b> to accept the jar and lower the shortage.</p>`,
+  () => `<h2>5. Thank-you, approved by a person</h2>`
+      + bubble("Draft", "“Hi Sam, thank you for the 16 oz jar of peanut butter. We've added it to our shelf.”")
+      + (sent ? `<p><b>Approved.</b> In a real build this would now send. Nothing was sent here.</p>`
+              : `<button id="approve">Approve draft</button>`),
+  () => `<h2>6. Rain Check</h2>`
+      + bubble("Donor", "“I'd like to volunteer this Saturday, Dec 19.”")
+      + bubble("Assistant (scripted)", "“That shift is full. The pantry will be short in January. Can we hold you for Saturday, January 23?”")
+      + `<table class="shifts"><thead><tr><th>Shift (sample calendar)</th><th class="n">Signed up</th><th class="n">Needed</th><th>Status</th></tr></thead><tbody>`
+      + shifts.map(([d,n,need]) => { const jan23 = d === "Sat Jan 23", got = n + (jan23 && held ? 1 : 0);
+          return `<tr class="${jan23 && held ? "changed" : ""}"><td>${d}</td><td class="n">${got}</td><td class="n">${need}</td><td>${jan23 && held ? "Held for you" : got >= need ? "Full" : "Short"}</td></tr>`; }).join("")
+      + `</tbody></table>`
+      + (held ? `<div class="event"><b>Saturday, January 23, 9:00 AM. Pantry shift.</b><br>The week before, the pantry confirms it still needs you. Only then does a reminder draft go out. Nothing was added to a real calendar.</div>`
+              : `<div class="row"><button id="hold">Hold Jan 23</button></div>`),
+  () => `<h2>7. A parent asks what's available</h2>`
+      + bubble("Parent", "“What does the pantry have today?”")
+      + bubble("Assistant (scripted)", "“Canned corn, rice and 1 jar of peanut butter. There's no baby formula right now. Call ahead, since stock changes.”")
+];
+
+function render(){
+  document.getElementById("steps").innerHTML = names.map((n,i) => `<li class="${i===step?"on":""}">${i+1}. ${n}</li>`).join("");
+  document.getElementById("screen").innerHTML = screens[step]();
+  document.getElementById("list").innerHTML = items().map(i => `<tr class="${i.changed?"changed":""}"><td>${i.name}</td><td class="n">${i.shelf}</td><td class="n">${i.need}</td></tr>`).join("");
+  document.getElementById("back").disabled = step === 0;
+  document.getElementById("next").disabled = step === names.length - 1;
+  const a = document.getElementById("approve");
+  if (a) a.onclick = () => { sent = true; render(); };
+  const h = document.getElementById("hold");
+  if (h) h.onclick = () => { held = true; render(); };
+}
+const go = n => { step = Math.max(0, Math.min(names.length - 1, n)); render(); };
+document.getElementById("next").onclick = () => go(step + 1);
+document.getElementById("back").onclick = () => go(step - 1);
+document.getElementById("reset").onclick = () => { sent = false; held = false; go(0); };
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") go(step + 1);
+  if (e.key === "ArrowLeft") go(step - 1);
+});
+render();
+</script>
+</body>
+</html>

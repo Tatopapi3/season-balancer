@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+token*.json
+client_secret*.json
+__pycache__/
+.venv/
